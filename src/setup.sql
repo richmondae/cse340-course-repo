@@ -174,3 +174,19 @@ CREATE TABLE IF NOT EXISTS public.users (
     role_id INTEGER NOT NULL REFERENCES public.roles (role_id) ON DELETE RESTRICT,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Users and projects have a many-to-many volunteer relationship.
+CREATE TABLE IF NOT EXISTS public.project_volunteer (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    volunteered_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id),
+    CONSTRAINT project_volunteer_user_fk
+        FOREIGN KEY (user_id)
+        REFERENCES public.users (user_id)
+        ON DELETE CASCADE,
+    CONSTRAINT project_volunteer_project_fk
+        FOREIGN KEY (project_id)
+        REFERENCES public.project (project_id)
+        ON DELETE CASCADE
+);

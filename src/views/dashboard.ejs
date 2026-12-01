@@ -5,6 +5,26 @@
     <p>Welcome, <strong><%= user.name %></strong>.</p>
     <p>You are signed in as <%= user.role_name %>.</p>
 
+    <section aria-labelledby="volunteer-projects-heading">
+        <h2 id="volunteer-projects-heading">Projects I’m volunteering for</h2>
+        <% if (volunteerProjects.length > 0) { %>
+            <ul class="project-list">
+                <% volunteerProjects.forEach((project) => { %>
+                    <li>
+                        <p><%= project.formatted_date %>: <strong><a href="/project/<%= project.project_id %>"><%= project.title %></a></strong></p>
+                        <p>Organization: <%= project.organization_name %></p>
+                        <p>Location: <%= project.location %></p>
+                        <form class="inline-action-form" method="post" action="/dashboard/volunteers/<%= project.project_id %>/remove">
+                            <button class="button-link" type="submit">Remove me as a volunteer</button>
+                        </form>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p>You haven’t signed up to volunteer for any projects yet.</p>
+        <% } %>
+    </section>
+
     <% if (user.role_name === 'admin') { %>
         <section aria-labelledby="admin-tools-heading">
             <h2 id="admin-tools-heading">Administration</h2>

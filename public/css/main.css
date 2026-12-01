@@ -259,6 +259,20 @@ a:hover {
     list-style: none;
 }
 
+.inline-action-form {
+    display: inline-block;
+    margin: 0.4rem 0;
+}
+
+.volunteer-status {
+    display: table;
+    margin: 1rem 0 0.25rem;
+    padding: 0.5rem 0.75rem;
+    color: #14532d;
+    background: #ecfdf3;
+    border-left: 4px solid #16803c;
+}
+
 .table-scroll {
     overflow-x: auto;
     background: var(--color-surface);

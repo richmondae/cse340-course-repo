@@ -3,6 +3,7 @@ import { showHomePage } from './controllers/home.js';
 import { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, showEditOrganizationForm, processEditOrganizationForm, organizationValidation } from './controllers/organizations.js';
 import { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, showEditProjectForm, processEditProjectForm, projectValidation } from './controllers/projects.js';
 import { showCategoriesPage, showCategoryDetailsPage, showNewCategoryForm, processNewCategoryForm, showEditCategoryForm, processEditCategoryForm, showAssignCategoriesForm, processAssignCategoriesForm, categoryValidation } from './controllers/categories.js';
+import { processAddProjectVolunteer, processRemoveProjectVolunteer, processRemoveProjectVolunteerFromDashboard } from './controllers/volunteers.js';
 import {
     registrationValidation,
     loginValidation,
@@ -35,6 +36,9 @@ router.get('/edit-organization/:id', requireLogin, requireRole('admin'), showEdi
 router.post('/edit-organization/:id', requireLogin, requireRole('admin'), organizationValidation, processEditOrganizationForm);
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
+router.post('/project/:projectId/volunteer', requireLogin, processAddProjectVolunteer);
+router.post('/project/:projectId/remove-volunteer', requireLogin, processRemoveProjectVolunteer);
+router.post('/dashboard/volunteers/:projectId/remove', requireLogin, processRemoveProjectVolunteerFromDashboard);
 router.get('/new-project', requireLogin, requireRole('admin'), showNewProjectForm);
 router.post('/new-project', requireLogin, requireRole('admin'), projectValidation, processNewProjectForm);
 router.get('/edit-project/:id', requireLogin, requireRole('admin'), showEditProjectForm);

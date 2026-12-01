@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
 import { authenticateUser, createUser, getAllUsers } from '../models/users.js';
+import { getVolunteerProjectsByUserId } from '../models/volunteers.js';
 
 const registrationValidation = [
     body('name').trim().notEmpty().withMessage('Name is required.')
@@ -111,8 +112,9 @@ const requireRole = (roleName) => (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
-    res.render('dashboard', { title: 'Dashboard' });
+const showDashboard = async (req, res) => {
+    const volunteerProjects = await getVolunteerProjectsByUserId(req.session.user.user_id);
+    res.render('dashboard', { title: 'Dashboard', volunteerProjects });
 };
 
 const showUsersPage = async (req, res) => {
